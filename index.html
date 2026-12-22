@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة سريعة — حلول رقمية بسيطة</title>
+  <style>
+    :root { --navy:#16325c; --navy-dark:#0f2342; --teal:#0f766e; --teal-soft:#e0f4f1; --bg:#f3f6fa; --card:#fff; --text:#1e293b; --muted:#64748b; --border:#d5dde7; --danger:#dc2626; --wa:#16a34a; --wa-dark:#15803d; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:20px 14px 40px; line-height:1.6; }
+    .card { width:100%; max-width:480px; background:var(--card); border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(22,50,92,.08); border:1px solid #e2e8f0; }
+    .header { background:var(--navy); color:#fff; padding:24px 20px 28px; text-align:center; }
+    .header h1 { font-size:1.28rem; font-weight:800; line-height:1.45; margin-bottom:10px; }
+    .subtitle { display:inline-block; background:var(--teal-soft); color:var(--navy); font-size:.88rem; font-weight:700; padding:5px 14px; border-radius:999px; }
+    form { padding:22px 18px 24px; display:flex; flex-direction:column; gap:20px; }
+    .question-block { display:flex; flex-direction:column; gap:9px; }
+    .q-header { display:flex; align-items:flex-start; gap:10px; }
+    .badge { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; margin-top:2px; }
+    label.q-title { font-weight:700; font-size:.98rem; color:var(--navy-dark); }
+    .required-star { color:var(--danger); margin-right:3px; }
+    textarea,input[type="text"],input[type="tel"] { width:100%; border:1.5px solid var(--border); border-radius:12px; padding:12px 14px; font-size:.96rem; font-family:inherit; color:var(--text); background:#fafcfe; outline:none; }
+    textarea { resize:vertical; min-height:92px; }
+    textarea:focus,input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,.14); background:#fff; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1.5px solid var(--border); background:#fff; color:var(--navy); border-radius:999px; padding:6px 13px; font-size:.86rem; font-weight:600; cursor:pointer; user-select:none; }
+    .chip.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+    .error-msg { display:none; color:var(--danger); font-size:.85rem; font-weight:600; }
+    .error-msg.show { display:block; }
+    .actions { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+    .btn-primary { width:100%; border:none; border-radius:12px; background:var(--wa); color:#fff; font-family:inherit; font-size:1rem; font-weight:800; padding:14px 16px; cursor:pointer; }
+    .btn-primary:hover { background:var(--wa-dark); }
+    .btn-secondary { width:100%; border:1.5px solid var(--border); border-radius:12px; background:#fff; color:var(--navy); font-family:inherit; font-size:.9rem; font-weight:700; padding:10px 14px; cursor:pointer; }
+    .status { display:none; background:var(--teal-soft); color:var(--navy-dark); border-radius:12px; padding:12px 14px; font-size:.9rem; font-weight:600; text-align:center; }
+    .status.show { display:block; }
+    .footer-note { text-align:center; font-size:.8rem; color:var(--muted); padding:0 18px 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <h1>عندك مشكل متكرر في الحاسوب أو الملفات؟</h1>
+      <span class="subtitle">استمارة سريعة — 3 أسئلة فقط (أقل من دقيقة)</span>
+    </header>
+    <form id="surveyForm" novalidate>
+      <div class="question-block">
+        <div class="q-header"><span class="badge">1</span><label class="q-title" for="problem">ما هي المهمة المتكررة التي تضيع لك وقتاً كل يوم؟<span class="required-star">*</span></label></div>
+        <textarea id="problem" placeholder="مثال: إعادة تنسيق ملفات CV أو فواتير يدوياً..." required></textarea>
+        <div id="problemError" class="error-msg">المرجو كتابة وصف بسيط للمشكل أولاً.</div>
+      </div>
+      <div class="question-block">
+        <div class="q-header"><span class="badge">2</span><label class="q-title" for="toolsText">ما الأداة أو البرنامج الذي تعمل به حالياً؟</label></div>
+        <div class="chips" id="toolChips">
+          <button type="button" class="chip" data-value="البيسي (PC)">البيسي</button>
+          <button type="button" class="chip" data-value="الهاتف">الهاتف</button>
+          <button type="button" class="chip" data-value="Excel">Excel</button>
+          <button type="button" class="chip" data-value="Word">Word</button>
+          <button type="button" class="chip" data-value="PDF">PDF</button>
+          <button type="button" class="chip" data-value="CorelDRAW">CorelDRAW</button>
+          <button type="button" class="chip" data-value="واتساب">واتساب</button>
+          <button type="button" class="chip" data-value="دفتر ورقي">دفتر ورقي</button>
+        </div>
+        <input type="text" id="toolsText" placeholder="أو اكتب برنامجاً آخر (اختياري)" />
+      </div>
+      <div class="question-block">
+        <div class="q-header"><span class="badge">3</span><label class="q-title" for="phone">كم مرة يتكرر المشكل؟ ورقم واتساب (اختياري)</label></div>
+        <div class="chips" id="freqChips">
+          <button type="button" class="chip" data-value="يومياً">يومياً</button>
+          <button type="button" class="chip" data-value="عدة مرات أسبوعياً">عدة مرات أسبوعياً</button>
+          <button type="button" class="chip" data-value="أحياناً">أحياناً</button>
+        </div>
+        <input type="tel" id="phone" placeholder="رقم واتساب للتواصل (اختياري) — مثال: 06XXXXXXXX" />
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-primary">إرسال الإجابات عبر واتساب</button>
+        <button type="button" id="copyBtn" class="btn-secondary">نسخ الرسالة فقط</button>
+      </div>
+      <div id="statusBox" class="status" role="status"></div>
+    </form>
+    <p class="footer-note">لا نطلب أي كلمات سر أو معلومات بنكية أو ملفات سرية.</p>
+  </main>
+  <script>
+    const BOT_PHONE = "212603005888";
+    const form = document.getElementById("surveyForm");
+    const problemInput = document.getElementById("problem");
+    const problemError = document.getElementById("problemError");
+    const toolsTextInput = document.getElementById("toolsText");
+    const phoneInput = document.getElementById("phone");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusBox = document.getElementById("statusBox");
+    const selectedTools = new Set();
+    document.querySelectorAll("#toolChips .chip").forEach(c => c.addEventListener("click", () => {
+      const v = c.dataset.value;
+      if (selectedTools.has(v)) { selectedTools.delete(v); c.classList.remove("active"); }
+      else { selectedTools.add(v); c.classList.add("active"); }
+    }));
+    let selectedFreq = "";
+    document.querySelectorAll("#freqChips .chip").forEach(c => c.addEventListener("click", () => {
+      const same = selectedFreq === c.dataset.value;
+      document.querySelectorAll("#freqChips .chip").forEach(x => x.classList.remove("active"));
+      selectedFreq = same ? "" : c.dataset.value;
+      if (!same) c.classList.add("active");
+    }));
+    function buildMessage() {
+      const allTools = [...selectedTools];
+      if (toolsTextInput.value.trim()) allTools.push(toolsTextInput.value.trim());
+      const lines = [
+        "السلام عليكم، جاوبت على الاستمارة:", "",
+        `1. المشكل المتكرر: ${problemInput.value.trim()}`,
+        `2. الأدوات/البرامج: ${allTools.length ? allTools.join("، ") : "غير محدد"}`
+      ];
+      if (selectedFreq) lines.push(`3. معدل التكرار: ${selectedFreq}`);
+      if (phoneInput.value.trim()) lines.push(`4. رقم واتساب للتواصل: ${phoneInput.value.trim()}`);
+      return lines.join("\n");
+    }
+    function showStatus(t) { statusBox.textContent = t; statusBox.classList.add("show"); }
+    function validate() {
+      const ok = problemInput.value.trim().length > 0;
+      problemError.classList.toggle("show", !ok);
+      if (!ok) problemInput.focus();
+      return ok;
+    }
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!validate()) return;
+      const waUrl = `https://wa.me/${BOT_PHONE}?text=${encodeURIComponent(buildMessage())}`;
+      showStatus("جاري فتح واتساب وإرسال الإجابات للبوت...");
+      const w = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!w) window.location.href = waUrl;
+    });
+    copyBtn.addEventListener("click", async () => {
+      if (!validate()) return;
+      try { await navigator.clipboard.writeText(buildMessage()); showStatus("تم نسخ الرسالة بنجاح!"); }
+      catch { showStatus("اضغط على زر واتساب مباشرة."); }
+    });
+  </script>
+</body>
+</html>
